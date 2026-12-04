@@ -103,16 +103,13 @@
                 0 0 0 7px rgba(229, 190, 111, 0.5);
         }
 
-        /* Phones will not load or paint a video that is display:none.
-           Keep the film in the layout and only fade it in once a frame exists. */
+        /* Phones will not paint a video that is display:none. Keep every film
+           visible so the picture is there before anyone taps Play. */
         video.royal-video {
-            opacity: 0;
-            background: #1a0a0c;
+            opacity: 1;
+            background: transparent;
             -webkit-transform: translateZ(0);
             transform: translateZ(0);
-        }
-        video.royal-video.is-ready {
-            opacity: 1;
         }
 
         /* Golden Foil Shimmer */
@@ -767,7 +764,7 @@
                         <canvas id="fallback-canvas-1" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <!-- Video 1 Element -->
-                        <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
+                        <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted autoplay preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
                             <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
@@ -814,7 +811,7 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#422306] aspect-[9/16]">
                         <canvas id="fallback-canvas-2" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
+                        <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
                             <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-marigold-bright/50">
@@ -863,7 +860,7 @@
                     <div class="relative mughal-video-arch-dark overflow-hidden bg-[#170407] aspect-[9/16]">
                         <canvas id="fallback-canvas-3" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
+                        <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
                             <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold-bright/40">
@@ -914,7 +911,7 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#330D12] aspect-[9/16]">
                         <canvas id="fallback-canvas-4" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
+                        <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
                             <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
@@ -1103,7 +1100,7 @@
             gate.classList.add('is-dismissed');
             document.body.classList.remove('gate-locked');
             const first = document.getElementById('video-1');
-            if (first && first.paused && first.dataset.inView !== '1') playFromStart(first, 1);
+            if (first && first.paused && first.dataset.holding !== '1') playFromStart(first, 1);
             setTimeout(() => { if (gate) gate.style.display = 'none'; }, 700);
         }
 
@@ -1116,34 +1113,39 @@
         function playFromStart(videoEl, sceneIndex) {
             if (!videoEl) return;
             videoEl.loop = false;
+            videoEl.playsInline = true;
+            videoEl.setAttribute('playsinline', '');
+            videoEl.setAttribute('webkit-playsinline', '');
             videoEl.dataset.holding = '0';
             videoEl.dataset.inView = '1';
             videoEl.preload = 'auto';
             userScrolled = false;
-            const start = () => {
+            revealVideo(sceneIndex);
+            if (videoEl.networkState === HTMLMediaElement.NETWORK_EMPTY) videoEl.load();
+            if (videoEl.currentTime > 0.15) {
                 try { videoEl.currentTime = 0; } catch (e) {}
+            }
+            const started = () => {
+                revealVideo(sceneIndex);
+                updatePlayButtonUI(sceneIndex, true);
+            };
+            const attempt = () => {
                 videoEl.muted = !soundOn;
                 syncMuteButtons();
                 const playing = videoEl.play();
-                if (!playing || !playing.then) return;
-                playing.then(() => {
-                    revealVideo(sceneIndex);
-                    updatePlayButtonUI(sceneIndex, true);
-                }).catch(() => {
+                if (!playing || !playing.then) {
+                    started();
+                    return;
+                }
+                playing.then(started).catch(() => {
+                    if (videoEl.muted) return;
                     videoEl.muted = true;
                     soundOn = false;
                     syncMuteButtons();
-                    videoEl.play().then(() => {
-                        revealVideo(sceneIndex);
-                        updatePlayButtonUI(sceneIndex, true);
-                    }).catch(() => {});
+                    videoEl.play().then(started).catch(() => {});
                 });
             };
-            if (videoEl.readyState >= 2) start();
-            else {
-                videoEl.addEventListener('canplay', start, { once: true });
-                if (videoEl.networkState === HTMLMediaElement.NETWORK_EMPTY) videoEl.load();
-            }
+            attempt();
         }
 
         function holdLastFrame(videoEl, sceneIndex) {
