@@ -764,7 +764,7 @@
                         <canvas id="fallback-canvas-1" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <!-- Video 1 Element -->
-                        <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted autoplay preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
+                        <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
                             <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
@@ -1045,12 +1045,56 @@
             if (!gate || gate.classList.contains('is-open')) return;
             gate.classList.add('is-open');
             celebrateBlast();
-            const first = document.getElementById('video-1');
-            if (first) {
-                first.preload = 'auto';
-                playFromStart(first, 1);
-            }
+            loadAllFilmsOnOpen();
             setTimeout(() => enterCelebration(), 1450);
+        }
+
+        function armVideo(videoEl) {
+            if (!videoEl) return;
+            videoEl.loop = false;
+            videoEl.playsInline = true;
+            videoEl.setAttribute('playsinline', '');
+            videoEl.setAttribute('webkit-playsinline', '');
+            videoEl.preload = 'auto';
+            videoEl.muted = !soundOn;
+            if (soundOn) {
+                videoEl.removeAttribute('muted');
+                videoEl.volume = 1;
+            }
+        }
+
+        function loadAllFilmsOnOpen() {
+            soundOn = true;
+            userScrolled = false;
+            const videos = Array.from(document.querySelectorAll('video.royal-video'));
+            const first = document.getElementById('video-1');
+            videos.forEach(video => {
+                armVideo(video);
+                video.dataset.holding = '0';
+                const src = video.getAttribute('src');
+                if (src) fetch(src).catch(() => {});
+                if (video !== first) video.volume = 0;
+                video.play().catch(() => {});
+            });
+            if (first) {
+                first.dataset.inView = '1';
+                first.volume = 1;
+                revealVideo(1);
+                watchForEnd(first, '1');
+                updatePlayButtonUI(1, true);
+            }
+            syncMuteButtons();
+            Promise.resolve().then(() => {
+                videos.forEach(video => {
+                    if (video === first) return;
+                    video.pause();
+                    try { video.currentTime = 0; } catch (e) {}
+                    video.volume = 1;
+                    video.muted = false;
+                    video.removeAttribute('muted');
+                });
+                if (first && first.paused) first.play().catch(() => {});
+            });
         }
 
         function celebrateBlast() {
@@ -1112,40 +1156,39 @@
 
         function playFromStart(videoEl, sceneIndex) {
             if (!videoEl) return;
-            videoEl.loop = false;
-            videoEl.playsInline = true;
-            videoEl.setAttribute('playsinline', '');
-            videoEl.setAttribute('webkit-playsinline', '');
+            armVideo(videoEl);
             videoEl.dataset.holding = '0';
             videoEl.dataset.inView = '1';
-            videoEl.preload = 'auto';
             userScrolled = false;
             revealVideo(sceneIndex);
-            if (videoEl.networkState === HTMLMediaElement.NETWORK_EMPTY) videoEl.load();
-            if (videoEl.currentTime > 0.15) {
+            if (videoEl.currentTime > 0.2) {
                 try { videoEl.currentTime = 0; } catch (e) {}
             }
+            syncMuteButtons();
             const started = () => {
                 revealVideo(sceneIndex);
                 updatePlayButtonUI(sceneIndex, true);
+                watchForEnd(videoEl, sceneIndex);
             };
-            const attempt = () => {
-                videoEl.muted = !soundOn;
-                syncMuteButtons();
-                const playing = videoEl.play();
-                if (!playing || !playing.then) {
-                    started();
-                    return;
-                }
-                playing.then(started).catch(() => {
-                    if (videoEl.muted) return;
-                    videoEl.muted = true;
-                    soundOn = false;
-                    syncMuteButtons();
-                    videoEl.play().then(started).catch(() => {});
-                });
-            };
-            attempt();
+            const playing = videoEl.play();
+            if (!playing || !playing.then) {
+                started();
+                return;
+            }
+            playing.then(started).catch(() => {
+                videoEl.play().then(started).catch(() => {});
+            });
+        }
+
+        function watchForEnd(videoEl, sceneIndex) {
+            if (!videoEl || videoEl.dataset.watchEnd === '1') return;
+            videoEl.dataset.watchEnd = '1';
+            videoEl.addEventListener('timeupdate', () => {
+                if (videoEl.dataset.inView !== '1' || videoEl.dataset.holding === '1') return;
+                if (!Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
+                if (videoEl.currentTime < videoEl.duration - 0.12) return;
+                holdLastFrame(videoEl, sceneIndex);
+            });
         }
 
         function holdLastFrame(videoEl, sceneIndex) {
@@ -1176,23 +1219,42 @@
             const header = document.querySelector('header');
             const offset = (header ? header.offsetHeight : 0) + 10;
             const top = Math.max(0, focus.getBoundingClientRect().top + window.scrollY - offset);
-            ignoreScroll = true;
-            window.scrollTo({ top, behavior: 'smooth' });
-            let still = 0;
-            let last = -1;
-            const watch = setInterval(() => {
-                if (Math.abs(window.scrollY - last) < 1) still += 1;
-                else still = 0;
-                last = window.scrollY;
-                if (still < 4) return;
-                clearInterval(watch);
-                ignoreScroll = false;
+            animateScrollTo(top, () => {
                 if (userScrolled) return;
                 const nextVideo = next.querySelector('video.royal-video');
                 if (nextVideo && nextVideo.dataset.inView !== '1') {
                     playFromStart(nextVideo, nextVideo.id.split('-')[1]);
                 }
-            }, 120);
+            });
+        }
+
+        function animateScrollTo(top, done) {
+            const root = document.scrollingElement || document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            ignoreScroll = true;
+            const start = root.scrollTop || window.scrollY || 0;
+            const change = top - start;
+            const duration = 900;
+            const t0 = performance.now();
+            const step = (now) => {
+                if (userScrolled) {
+                    root.style.scrollBehavior = previous;
+                    ignoreScroll = false;
+                    return;
+                }
+                const p = Math.min(1, (now - t0) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                const y = start + change * eased;
+                root.scrollTop = y;
+                if (p < 1) requestAnimationFrame(step);
+                else {
+                    root.style.scrollBehavior = previous;
+                    ignoreScroll = false;
+                    if (done) done();
+                }
+            };
+            requestAnimationFrame(step);
         }
 
         function initInviteGate() {
@@ -1317,7 +1379,7 @@
                 showToast('This celebration video is still loading');
                 return;
             }
-            videoEl.preload = 'auto';
+            armVideo(videoEl);
             revealVideo(sceneIndex);
             if (videoEl.dataset.holding === '1' || videoEl.ended) {
                 playFromStart(videoEl, sceneIndex);
@@ -1394,9 +1456,20 @@
 
         document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
 
-        window.addEventListener('scroll', () => {
-            if (!ignoreScroll) userScrolled = true;
+        let touchStartY = null;
+        window.addEventListener('touchstart', (event) => {
+            touchStartY = event.touches && event.touches[0] ? event.touches[0].clientY : null;
         }, { passive: true });
+        window.addEventListener('touchmove', (event) => {
+            if (ignoreScroll || touchStartY == null || !event.touches || !event.touches[0]) return;
+            if (Math.abs(event.touches[0].clientY - touchStartY) > 14) userScrolled = true;
+        }, { passive: true });
+        window.addEventListener('wheel', (event) => {
+            if (!ignoreScroll && Math.abs(event.deltaY) > 4) userScrolled = true;
+        }, { passive: true });
+        document.querySelectorAll('a.nav-link').forEach(link => {
+            link.addEventListener('click', () => { userScrolled = true; });
+        });
 
         document.querySelectorAll('video.royal-video').forEach(video => {
             video.loop = false;
