@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Duggal & Archi Arora — Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sandstone: {
+                            ivory: '#FBF6F0',
+                            light: '#F3E5D8',
+                            DEFAULT: '#E8C3A4',
+                            dark: '#D4A076',
+                            deep: '#B07549'
+                        },
+                        crimson: {
+                            DEFAULT: '#7A1824',
+                            bright: '#9E1B1B',
+                            deep: '#450A12'
+                        },
+                        gold: {
+                            light: '#F5D894',
+                            DEFAULT: '#C8963E',
+                            bright: '#E5BE6F',
+                            dark: '#8C621D'
+                        },
+                        peach: {
+                            silk: '#F4C3A8',
+                            blush: '#FAD9C6'
+                        },
+                        marigold: {
+                            DEFAULT: '#E88D14',
+                            bright: '#FACC15',
+                            deep: '#C26D05'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel Decorative', 'serif'],
+                        cormorant: ['Cormorant Garamond', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #240B0E;
+            color: #451614;
+            font-family: 'Cormorant Garamond', serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Sandstone & Marble Texture */
+        .sandstone-surface {
+            background-color: #FBF6F0;
+            background-image:
+                radial-gradient(ellipse at 18% 22%, rgba(244, 195, 168, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 82% 78%, rgba(200, 150, 62, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #FBF6F0 0%, #F3E5D8 52%, #FBF6F0 100%);
+        }
+
+        /* Scalloped Mughal Arch Frame for Videos */
+        .mughal-video-arch {
+            border-radius: 50% 50% 22px 22px / 210px 210px 22px 22px;
+            border: 3px solid #C8963E;
+            box-shadow:
+                0 20px 45px rgba(69, 10, 18, 0.28),
+                0 0 0 6px rgba(243, 229, 216, 0.7),
+                0 0 0 7px rgba(200, 150, 62, 0.45);
+        }
+
+        .mughal-video-arch-dark {
+            border-radius: 50% 50% 22px 22px / 210px 210px 22px 22px;
+            border: 3px solid #E5BE6F;
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.65),
+                0 0 0 6px rgba(69, 10, 18, 0.85),
+                0 0 0 7px rgba(229, 190, 111, 0.5);
+        }
+
+        /* Golden Foil Shimmer */
+        @keyframes goldShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .text-gold-foil {
+            background: linear-gradient(110deg, #7A1824 10%, #C8963E 32%, #F5D894 50%, #B07549 70%, #7A1824 92%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 6s linear infinite;
+        }
+
+        /* Silk Drape Subtle Sway */
+        @keyframes drapeSwayL {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.4deg); }
+        }
+        @keyframes drapeSwayR {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-1.4deg); }
+        }
+        .drape-l { transform-origin: top left; animation: drapeSwayL 6s ease-in-out infinite; }
+        .drape-r { transform-origin: top right; animation: drapeSwayR 6s ease-in-out infinite; }
+
+        /* Diya Flicker */
+        @keyframes flameGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #E88D14); }
+            50% { transform: scale(1.1, 0.94); filter: drop-shadow(0 0 14px #FACC15); }
+        }
+        .diya-glow { display: inline-block; animation: flameGlow 2.1s ease-in-out infinite; }
+
+        /* Scene Scroll Reveal */
+        .scene-block {
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        /* Playing video gets a soft gold pulse */
+        .mughal-video-arch.is-live,
+        .mughal-video-arch-dark.is-live {
+            animation: framePulse 2.4s ease-in-out infinite;
+        }
+        @keyframes framePulse {
+            0%, 100% { box-shadow: 0 20px 45px rgba(69, 10, 18, 0.28), 0 0 0 6px rgba(243, 229, 216, 0.7), 0 0 0 7px rgba(200, 150, 62, 0.45); }
+            50% { box-shadow: 0 24px 55px rgba(69, 10, 18, 0.38), 0 0 0 6px rgba(245, 216, 148, 0.85), 0 0 22px rgba(229, 190, 111, 0.55); }
+        }
+
+        /* Countdown finale */
+        #countdownGrid > div {
+            animation: boxGlow 2.8s ease-in-out infinite;
+        }
+        #countdownGrid > div:nth-child(2) { animation-delay: 0.35s; }
+        #countdownGrid > div:nth-child(3) { animation-delay: 0.7s; }
+        #countdownGrid > div:nth-child(4) { animation-delay: 1.05s; }
+        @keyframes boxGlow {
+            0%, 100% { border-color: rgba(200, 150, 62, 0.45); }
+            50% { border-color: rgba(245, 216, 148, 0.95); }
+        }
+        .cd-tick {
+            animation: cdTick 0.35s ease;
+        }
+        @keyframes cdTick {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* Opening card — sealed envelope the guest opens                     */
+        /* ------------------------------------------------------------------ */
+        html:has(body.gate-locked),
+        body.gate-locked { overflow: hidden; }
+
+        .invite-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: transparent;
+            cursor: pointer;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .invite-gate.is-dismissed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .curtain {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 52%;
+            z-index: 2;
+            overflow: hidden;
+            transition: transform 1.35s cubic-bezier(.65, .02, .25, 1);
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(40, 0, 6, 0.38) 0px,
+                    rgba(255, 214, 160, 0.16) 10px,
+                    rgba(90, 8, 16, 0.2) 18px,
+                    rgba(20, 0, 4, 0.45) 34px
+                ),
+                linear-gradient(180deg, #a3202c 0%, #7A1824 38%, #9a1c28 68%, #4c0c12 100%);
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.35);
+        }
+        .curtain-left {
+            left: 0;
+            border-right: 3px solid #E5BE6F;
+        }
+        .curtain-right {
+            right: 0;
+            border-left: 3px solid #E5BE6F;
+        }
+        .invite-gate.is-open .curtain-left { transform: translateX(-105%); }
+        .invite-gate.is-open .curtain-right { transform: translateX(105%); }
+
+        .curtain-shine {
+            position: absolute;
+            inset: -10% -40%;
+            background: linear-gradient(
+                105deg,
+                transparent 36%,
+                rgba(255, 236, 190, 0.05) 44%,
+                rgba(255, 248, 220, 0.72) 50%,
+                rgba(255, 220, 150, 0.12) 56%,
+                transparent 64%
+            );
+            animation: curtainShine 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes curtainShine {
+            0% { transform: translateX(-55%); }
+            100% { transform: translateX(55%); }
+        }
+
+        .curtain-rod {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 22px;
+            z-index: 5;
+            background: linear-gradient(180deg, #F8E7C0 0%, #E5BE6F 42%, #8C621D 100%);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+        }
+        .curtain-rod::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 16px;
+            height: 28px;
+            background:
+                radial-gradient(circle at 8% 0, #7A1824 8px, transparent 9px),
+                radial-gradient(circle at 24% 0, #7A1824 8px, transparent 9px),
+                radial-gradient(circle at 40% 0, #7A1824 8px, transparent 9px),
+                radial-gradient(circle at 56% 0, #7A1824 8px, transparent 9px),
+                radial-gradient(circle at 72% 0, #7A1824 8px, transparent 9px),
+                radial-gradient(circle at 88% 0, #7A1824 8px, transparent 9px);
+        }
+
+        .curtain-center {
+            position: absolute;
+            left: 50%;
+            top: 42%;
+            z-index: 4;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            transition: opacity 0.35s ease;
+        }
+        .curtain-om {
+            margin: 0;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 64px;
+            line-height: 1;
+            background: linear-gradient(110deg, #F5D894 10%, #fff6df 46%, #C8963E 78%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+        }
+        .curtain-tassel {
+            display: block;
+            width: 14px;
+            height: 54px;
+            margin: 8px auto 0;
+            border-radius: 0 0 10px 10px;
+            background: linear-gradient(180deg, #F5D894, #C8963E 40%, #8C621D);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+        .curtain-tassel::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle at 35% 35%, #fff1c9, #C8963E 55%, #8C621D);
+            box-shadow: 0 0 0 3px rgba(122, 24, 36, 0.55);
+        }
+        .invite-gate.is-open .curtain-center,
+        .invite-gate.is-open .curtain-rod {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gate-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .gate-petals span {
+            position: absolute;
+            top: -8%;
+            width: 9px;
+            height: 13px;
+            border-radius: 70% 0 70% 70%;
+            opacity: 0.75;
+            animation: gateFall linear infinite;
+        }
+        .gate-petals span:nth-child(1) { left: 8%; background: #E88D14; animation-duration: 9s; animation-delay: -2s; }
+        .gate-petals span:nth-child(2) { left: 22%; background: #F4C3A8; animation-duration: 11s; animation-delay: -6s; }
+        .gate-petals span:nth-child(3) { left: 40%; background: #E5BE6F; animation-duration: 8.5s; animation-delay: -1s; }
+        .gate-petals span:nth-child(4) { left: 58%; background: #9E1B1B; animation-duration: 12s; animation-delay: -4s; }
+        .gate-petals span:nth-child(5) { left: 74%; background: #F5D894; animation-duration: 10s; animation-delay: -7s; }
+        .gate-petals span:nth-child(6) { left: 88%; background: #E88D14; animation-duration: 9.5s; animation-delay: -3s; }
+        @keyframes gateFall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .gate-om {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            margin: 0;
+            text-align: center;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 54px;
+            line-height: 1;
+            background: linear-gradient(110deg, #C8963E 8%, #fff6df 46%, #E5BE6F 72%, #C8963E 94%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShimmer 6s linear infinite;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+        }
+        .om-mark {
+            margin: 0;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 62px;
+            line-height: 0.9;
+        }
+
+        .gate-kicker {
+            position: relative;
+            z-index: 2;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #F5D894;
+        }
+        .gate-names {
+            position: relative;
+            z-index: 2;
+            margin: 8px 0 0;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(46px, 12vw, 68px);
+            line-height: 0.95;
+            text-align: center;
+            background: linear-gradient(110deg, #F5D894 10%, #fff6df 42%, #C8963E 70%, #F5D894 92%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gate-names span {
+            display: block;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 14px;
+            letter-spacing: 0.28em;
+            margin: 2px 0;
+        }
+        .gate-date {
+            position: relative;
+            z-index: 2;
+            margin-top: 6px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: #FAD9C6;
+        }
+
+        .envelope-stage {
+            position: relative;
+            z-index: 2;
+            width: min(86vw, 340px);
+            height: 214px;
+            margin-top: 22px;
+            perspective: 1100px;
+            filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+        }
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 6px 6px 18px 18px;
+        }
+        .envelope.is-open {
+            cursor: default;
+            overflow: visible;
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: 6px 6px 18px 18px;
+            background: linear-gradient(180deg, #F6E4D2 0%, #E8C3A4 46%, #C8963E 100%);
+            box-shadow: inset 0 0 0 2px rgba(140, 98, 29, 0.4);
+        }
+
+        .letter {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 0;
+            height: 200px;
+            z-index: 1;
+            padding: 16px 16px 12px;
+            text-align: center;
+            background:
+                linear-gradient(180deg, rgba(255, 250, 244, 0.4), transparent 28%),
+                #FBF6F0;
+            border: 1px solid #E5BE6F;
+            border-radius: 8px;
+            box-shadow: inset 0 0 0 4px rgba(200, 150, 62, 0.18);
+            transition: transform 0.9s cubic-bezier(.22, .8, .28, 1) 0.28s;
+        }
+        .envelope.is-open .letter { transform: translateY(-158px); }
+        .letter-kicker,
+        .letter-names,
+        .letter-date { opacity: 0; transition: opacity 0.35s ease 0.55s; }
+        .envelope.is-open .letter-kicker,
+        .envelope.is-open .letter-names,
+        .envelope.is-open .letter-date { opacity: 1; }
+        .letter-kicker {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #8C621D;
+            font-weight: 700;
+        }
+        .letter-names {
+            margin-top: 2px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            line-height: 1;
+            color: #7A1824;
+        }
+        .letter-date {
+            margin-top: 2px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            color: #6A2E22;
+        }
+        .enter-btn {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #E5BE6F, #C8963E);
+            color: #2B0C10;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(6px);
+            transition: opacity 0.4s ease 0.85s, transform 0.4s ease 0.85s, filter 0.2s ease;
+        }
+        .envelope.is-open .enter-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .enter-btn:hover { filter: brightness(1.06); }
+        .enter-btn:focus-visible { outline: 2px solid #7A1824; outline-offset: 2px; }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 132px;
+            z-index: 4;
+            background: linear-gradient(180deg, #F8E6D4 0%, #E8C3A4 55%, #D4A076 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(.4, .1, .2, 1), z-index 0s linear 0.42s;
+            border-top: 2px solid #8C621D;
+        }
+        .flap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(140, 98, 29, 0.18), transparent 42%);
+        }
+        .envelope.is-open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, #F4C3A8 0%, #E8C3A4 38%, #C8963E 100%);
+            clip-path: polygon(0 42%, 50% 74%, 100% 42%, 100% 100%, 0 100%);
+            border-radius: 0 0 14px 14px;
+            box-shadow: inset 0 0 0 2px rgba(140, 98, 29, 0.45);
+        }
+        .pocket-edge {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 12px;
+            box-shadow: inset 0 0 0 2px rgba(140, 98, 29, 0.55);
+        }
+
+        .wax-seal {
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            z-index: 5;
+            width: 78px;
+            height: 78px;
+            border: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            color: #F5D894;
+            background:
+                radial-gradient(circle at 35% 30%, #A82432, #7A1824 42%, #450A12 78%);
+            box-shadow:
+                0 8px 16px rgba(0, 0, 0, 0.35),
+                inset 0 0 0 3px #E5BE6F,
+                inset 0 0 0 6px rgba(69, 10, 18, 0.65);
+            animation: sealPulse 2.2s ease-out infinite;
+        }
+        .wax-seal:focus-visible { outline: 2px solid #F5D894; outline-offset: 4px; }
+        .seal-initials {
+            display: block;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+        .seal-initials span { font-size: 10px; margin: 0 1px; }
+        .seal-caption {
+            display: block;
+            margin-top: 2px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 8px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        @keyframes sealPulse {
+            0% { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 0 0 3px #E5BE6F, inset 0 0 0 6px rgba(69, 10, 18, 0.65), 0 0 0 0 rgba(245, 216, 148, 0.55); }
+            70% { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 0 0 3px #E5BE6F, inset 0 0 0 6px rgba(69, 10, 18, 0.65), 0 0 0 16px rgba(245, 216, 148, 0); }
+            100% { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 0 0 3px #E5BE6F, inset 0 0 0 6px rgba(69, 10, 18, 0.65), 0 0 0 0 rgba(245, 216, 148, 0); }
+        }
+        .envelope.is-open .wax-seal {
+            animation: sealBreak 0.45s ease forwards;
+            pointer-events: none;
+        }
+        @keyframes sealBreak {
+            40% { transform: translate(-50%, -50%) scale(1.16); }
+            100% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+        }
+
+        .celebrate-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 220;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .celebrate-bit {
+            position: absolute;
+            line-height: 1;
+            animation: celebrateBlast var(--dur) cubic-bezier(.12, .75, .28, 1) forwards;
+            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.18));
+        }
+        @keyframes celebrateBlast {
+            0% { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 0; }
+            12% { opacity: 1; }
+            40% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx) * 0.8), calc(-50% + var(--dy) + 260px)) scale(0.85) rotate(calc(var(--rot) * 1.8)); opacity: 0; }
+        }
+
+        .invite-gate.is-open .gate-kicker,
+        .invite-gate.is-open .gate-names,
+        .invite-gate.is-open .gate-date {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .gate-hint {
+            position: relative;
+            z-index: 2;
+            margin-top: 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #F5D894;
+            animation: hintBlink 2.4s ease-in-out infinite;
+        }
+        @keyframes hintBlink {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-height: 740px) {
+            .gate-names { font-size: 42px; }
+            .envelope-stage { margin-top: 12px; transform: scale(0.92); }
+            .gate-date { font-size: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .flap, .letter, .enter-btn, .invite-gate, .wax-seal, .gate-petals span, .curtain, .curtain-shine { transition: none; animation: none; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #240B0E; }
+        ::-webkit-scrollbar-thumb { background: #C8963E; border-radius: 999px; }
+    </style>
+</head>
+<body class="gate-locked min-h-screen flex flex-col items-center bg-gradient-to-b from-[#1E080B] via-[#341014] to-[#1A0609] pb-24">
+
+    <!-- Opening curtains: a tap parts the red silk and reveals the first page -->
+    <div id="inviteGate" class="invite-gate" role="dialog" aria-modal="true" aria-label="Open the curtains" onclick="breakSeal(event)">
+        <div class="curtain-rod" aria-hidden="true"></div>
+        <div class="curtain curtain-left" aria-hidden="true"><span class="curtain-shine"></span></div>
+        <div class="curtain curtain-right" aria-hidden="true"><span class="curtain-shine"></span></div>
+        <div class="curtain-center">
+            <p class="curtain-om" aria-label="Om">ॐ</p>
+            <span class="curtain-tassel" aria-hidden="true"></span>
+            <p id="gateHint" class="gate-hint">Tap to open the curtains</p>
+        </div>
+    </div>
+
+    <!-- Global Ambient Petal Canvas -->
+    <canvas id="ambientPetalCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Top Sticky Navigation Pills -->
+    <header class="sticky top-0 z-50 w-full bg-[#2B0C10]/95 backdrop-blur-md border-b border-gold/40 shadow-lg">
+        <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+            <!-- Navigation Links -->
+            <nav aria-label="Invitation Sections" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar flex-1">
+                <a href="#scene-1" data-nav="scene-1" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-semibold tracking-wide transition whitespace-nowrap bg-gold text-[#2B0C10]">
+                    Invitation
+                </a>
+                <a href="#scene-2" data-nav="scene-2" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
+                    Haldi
+                </a>
+                <a href="#scene-3" data-nav="scene-3" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
+                    DJ Night
+                </a>
+                <a href="#scene-4" data-nav="scene-4" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
+                    Wedding
+                </a>
+                <a href="#countdown-section" data-nav="countdown-section" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
+                    Countdown
+                </a>
+            </nav>
+
+            <!-- Auto-Play In View & Video Loader Drawer Trigger -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="autoPlayToggle" onclick="toggleAutoPlayInView()" title="Toggle Auto-Play Videos on Scroll" class="px-2.5 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-jakarta text-[11px] font-semibold flex items-center gap-1 hover:bg-crimson transition active:scale-95">
+                    <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="hidden sm:inline">Auto-Play</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Royal Invitation Container -->
+    <main class="w-full max-w-[520px] mx-auto sm:mt-6 sm:rounded-[36px] overflow-hidden border-x sm:border-2 border-gold shadow-[0_30px_80px_rgba(0,0,0,0.75)] bg-sandstone-ivory">
+
+        <!-- =================================================================== -->
+        <!-- SCENE 1: ROYAL HERO & INVITATION VIDEO                              -->
+        <!-- =================================================================== -->
+        <section id="scene-1" class="scene-block relative sandstone-surface pb-12 border-b-4 border-gold/60 overflow-hidden">
+            
+            <!-- Ornate Carved Sandstone & Peach Silk Arch Header -->
+            <div class="w-full pointer-events-none">
+                <svg viewBox="0 0 520 175" class="w-full h-auto block drop-shadow-sm">
+                    <defs>
+                        <linearGradient id="archSand" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#D4A076"/>
+                            <stop offset="55%" stop-color="#E8C3A4"/>
+                            <stop offset="100%" stop-color="#C8963E"/>
+                        </linearGradient>
+                        <linearGradient id="silkPeach" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FBF6F0"/>
+                            <stop offset="55%" stop-color="#F4C3A8"/>
+                            <stop offset="100%" stop-color="#D4A076"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="520" height="38" fill="url(#archSand)"/>
+                    <path d="M0,38 Q32,64 65,38 Q97,64 130,38 Q162,64 195,38 Q227,64 260,26 Q292,64 325,38 Q357,64 390,38 Q422,64 455,38 Q487,64 520,38 L520,0 L0,0 Z" fill="url(#archSand)" stroke="#8C621D" stroke-width="1.5"/>
+                    <g class="drape-l">
+                        <path d="M260,24 Q165,112 0,132 L0,38 Q130,54 260,24 Z" fill="url(#silkPeach)" opacity="0.95"/>
+                        <path d="M0,132 Q34,152 16,175 L0,175 Z" fill="#E8C3A4"/>
+                    </g>
+                    <g class="drape-r">
+                        <path d="M260,24 Q355,112 520,132 L520,38 Q390,54 260,24 Z" fill="url(#silkPeach)" opacity="0.95"/>
+                        <path d="M520,132 Q486,152 504,175 L520,175 Z" fill="#E8C3A4"/>
+                    </g>
+                    <circle cx="260" cy="22" r="13" fill="#7A1824" stroke="#F5D894" stroke-width="2"/>
+                    <circle cx="260" cy="22" r="4.5" fill="#F5D894"/>
+                </svg>
+            </div>
+
+            <!-- Ornament only — the film already carries the names -->
+            <div class="px-3 -mt-3 text-center relative z-10">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="h-px w-14 bg-gradient-to-r from-transparent to-gold" aria-hidden="true"></span>
+                    <p class="om-mark text-gold-foil" aria-label="Om">ॐ</p>
+                    <span class="h-px w-14 bg-gradient-to-l from-transparent to-gold" aria-hidden="true"></span>
+                </div>
+
+                <!-- VIDEO 1 FRAME: ROYAL INVITATION -->
+                <div class="relative w-full mx-auto">
+                    <div class="relative mughal-video-arch overflow-hidden bg-[#2C120E] aspect-[9/16]">
+                        <!-- Fallback Illustrated Poster Canvas (Shows when MP4 is not yet loaded) -->
+                        <canvas id="fallback-canvas-1" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
+
+                        <!-- Video 1 Element -->
+                        <video id="video-1" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)">
+                            <source src="gemini_generated_video_a34881cc.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-gold/40">
+                                <button onclick="togglePlayVideo(1)" id="play-btn-1" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
+                                    ▶ Play
+                                </button>
+                                <button onclick="toggleMuteVideo(1)" id="mute-btn-1" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
+                                    🔊 Mute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex items-center justify-center gap-2 text-gold-dark" aria-hidden="true">
+                    <span class="diya-glow text-lg">🪔</span>
+                    <span class="h-px w-16 bg-gradient-to-r from-gold/0 via-gold to-gold/0"></span>
+                    <span class="diya-glow text-lg" style="animation-delay: 0.5s;">🪔</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- SCENE 2: HALDI CELEBRATION                                          -->
+        <!-- =================================================================== -->
+        <section id="scene-2" class="scene-block relative py-10 px-3 bg-gradient-to-b from-[#FFF9EB] via-[#FDE68A]/45 to-[#F8D89C] border-b-4 border-gold/60 overflow-hidden">
+            
+            <!-- Hanging Marigold Garlands Top Accent -->
+            <div class="absolute top-0 inset-x-0 pointer-events-none">
+                <div class="h-2.5 bg-gradient-to-r from-marigold-deep via-marigold-bright to-marigold-deep"></div>
+                <svg viewBox="0 0 520 55" class="w-full h-auto">
+                    <path d="M0,0 Q65,45 130,0 Q195,45 260,0 Q325,45 390,0 Q455,45 520,0" fill="none" stroke="#E88D14" stroke-width="4" stroke-dasharray="8 4"/>
+                    <circle cx="65" cy="24" r="6" fill="#E88D14"/><circle cx="65" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="195" cy="24" r="6" fill="#E88D14"/><circle cx="195" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="325" cy="24" r="6" fill="#E88D14"/><circle cx="325" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="455" cy="24" r="6" fill="#E88D14"/><circle cx="455" cy="34" r="4" fill="#7A1824"/>
+                </svg>
+            </div>
+
+            <div class="text-center mt-8 relative z-10">
+                <!-- VIDEO 2 FRAME: HALDI CELEBRATION -->
+                <div class="relative w-full mx-auto my-5">
+                    <div class="relative mughal-video-arch overflow-hidden bg-[#422306] aspect-[9/16]">
+                        <canvas id="fallback-canvas-2" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
+
+                        <video id="video-2" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)">
+                            <source src="gemini_generated_video_73db2b98.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-marigold-bright/50">
+                                <button onclick="togglePlayVideo(2)" id="play-btn-2" class="px-3 py-1 rounded-full bg-marigold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:brightness-105 transition active:scale-95">
+                                    ▶ Play
+                                </button>
+                                <button onclick="toggleMuteVideo(2)" id="mute-btn-2" class="px-2.5 py-1 rounded-full bg-black/50 border border-marigold-bright/50 text-marigold-bright font-jakarta text-[11px] hover:bg-marigold-deep transition active:scale-95">
+                                    🔊 Mute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Haldi Event Card -->
+                <div class="max-w-sm mx-auto p-5 rounded-2xl bg-sandstone-ivory/95 backdrop-blur-md border-2 border-marigold/60 shadow-lg">
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-marigold-deep">Date &amp; Time</p>
+                    <p class="font-cormorant text-2xl font-bold text-crimson mt-0.5">Tuesday, 26 January 2027</p>
+                    <p class="font-jakarta text-sm font-semibold text-[#6E3B08]">11:00 AM Onwards</p>
+
+                    <div class="h-[1px] w-24 mx-auto my-3 bg-gradient-to-r from-transparent via-marigold-deep to-transparent"></div>
+
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-marigold-deep">Venue</p>
+                    <p class="font-cormorant text-xl font-bold text-[#451614] mt-0.5">Dolphin Hotel</p>
+                    <p class="font-jakarta text-xs text-[#6A2E22] mt-0.5">Mukerian, Punjab</p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dolphin+Hotel+Mukerian+Punjab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-full bg-marigold/15 hover:bg-marigold/25 border border-marigold-deep/40 text-[#7A3F04] font-jakarta text-xs font-semibold transition">
+                        <span>📍</span> View on Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- SCENE 3: DJ NIGHT CELEBRATION (LIGHTS & NIGHT ROYAL LOOK)           -->
+        <!-- =================================================================== -->
+        <section id="scene-3" class="scene-block relative py-10 px-3 bg-gradient-to-b from-[#2B080D] via-[#480E16] to-[#23060A] text-sandstone-ivory border-b-4 border-gold/70 overflow-hidden">
+            
+            <!-- Subtle Golden Spotlight Radial Glow -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
+            <div class="text-center relative z-10 pt-2">
+                <!-- VIDEO 3 FRAME: DJ NIGHT CELEBRATION -->
+                <div class="relative w-full mx-auto my-5">
+                    <div class="relative mughal-video-arch-dark overflow-hidden bg-[#170407] aspect-[9/16]">
+                        <canvas id="fallback-canvas-3" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
+
+                        <video id="video-3" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)">
+                            <source src="gemini_generated_video_70ed4a40.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/45 backdrop-blur-sm border border-gold-bright/40">
+                                <button onclick="togglePlayVideo(3)" id="play-btn-3" class="px-3 py-1 rounded-full bg-gold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
+                                    ▶ Play
+                                </button>
+                                <button onclick="toggleMuteVideo(3)" id="mute-btn-3" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold-bright/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
+                                    🔊 Mute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DJ Night Event Card -->
+                <div class="max-w-sm mx-auto p-5 rounded-2xl bg-[#24060A]/90 backdrop-blur-md border border-gold-bright/50 shadow-2xl">
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-gold-bright">Date &amp; Time</p>
+                    <p class="font-cormorant text-2xl font-bold text-sandstone-ivory mt-0.5">Tuesday, 26 January 2027</p>
+                    <p class="font-jakarta text-sm font-semibold text-peach-silk">7:00 PM Onwards</p>
+
+                    <div class="h-[1px] w-24 mx-auto my-3 bg-gradient-to-r from-transparent via-gold-bright to-transparent"></div>
+
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-gold-bright">Venue</p>
+                    <p class="font-cormorant text-xl font-bold text-sandstone-ivory mt-0.5">Dolphin Hotel</p>
+                    <p class="font-jakarta text-xs text-sandstone-light mt-0.5">Mukerian, Punjab</p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dolphin+Hotel+Mukerian+Punjab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-full bg-gold/20 hover:bg-gold/30 border border-gold-bright/50 text-gold-light font-jakarta text-xs font-semibold transition">
+                        <span>📍</span> View on Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- SCENE 4: THE ROYAL WEDDING DAY (VISHAL PALACE, MUKERIAN, PUNJAB)    -->
+        <!-- =================================================================== -->
+        <section id="scene-4" class="scene-block relative py-10 px-3 sandstone-surface border-b-4 border-gold/70 overflow-hidden">
+            <div class="text-center relative z-10">
+                <div class="mb-2 flex items-center justify-center gap-3" aria-hidden="true">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
+                    <span class="diya-glow text-xl">🪔</span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
+                </div>
+
+                <!-- VIDEO 4 FRAME: WEDDING CELEBRATION -->
+                <div class="relative w-full mx-auto my-5">
+                    <div class="relative mughal-video-arch overflow-hidden bg-[#330D12] aspect-[9/16]">
+                        <canvas id="fallback-canvas-4" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
+
+                        <video id="video-4" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)">
+                            <source src="gemini_generated_video_544209e4.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-gold/40">
+                                <button onclick="togglePlayVideo(4)" id="play-btn-4" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
+                                    ▶ Play
+                                </button>
+                                <button onclick="toggleMuteVideo(4)" id="mute-btn-4" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
+                                    🔊 Mute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wedding & Baraat Card (Updated Address: Vishal Palace, Mukerian, Punjab) -->
+                <div class="max-w-sm mx-auto p-5 rounded-2xl bg-gradient-to-b from-sandstone-light/95 to-sandstone-ivory border-2 border-gold shadow-xl">
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">Wedding Day</p>
+                    <p class="font-cormorant text-2xl sm:text-3xl font-bold text-crimson mt-0.5">
+                        Wednesday, 27 January 2027
+                    </p>
+
+                    <!-- Baraat Highlight Pill -->
+                    <div class="my-3 py-2.5 px-4 rounded-xl bg-crimson text-sandstone-ivory border border-gold-light/60 shadow-md">
+                        <p class="font-jakarta text-[10px] uppercase tracking-[0.2em] text-gold-light font-semibold">Baraat Procession</p>
+                        <p class="font-cinzel text-sm sm:text-base font-bold tracking-wide mt-0.5">
+                            Baraat Arrival • 7:00 PM Onwards
+                        </p>
+                    </div>
+
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">Wedding Venue</p>
+                    <p class="font-cormorant text-2xl font-bold text-[#451614] mt-0.5">Vishal Palace</p>
+                    <p class="font-jakarta text-xs font-medium text-[#6A2E22] mt-0.5">Mukerian, Punjab</p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Vishal+Palace+Mukerian+Punjab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-crimson/10 hover:bg-crimson/20 border border-crimson/35 text-crimson font-jakarta text-xs font-semibold transition">
+                        <span>📍</span> Open Vishal Palace on Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- BOTTOM SECTION: LIVE WEDDING COUNTDOWN & GUEST ACTIONS              -->
+        <!-- =================================================================== -->
+        <section id="countdown-section" class="relative py-10 px-3 bg-gradient-to-b from-[#3A0E14] via-[#2B090E] to-[#1D0508] text-sandstone-ivory text-center">
+            
+            <div class="flex items-center justify-center gap-4 mb-2">
+                <span class="diya-glow text-xl">🪔</span>
+                <span class="font-jakarta text-[11px] font-bold uppercase tracking-[0.22em] text-gold-bright">
+                    Counting Down To The Baraat
+                </span>
+                <span class="diya-glow text-xl" style="animation-delay: 0.6s;">🪔</span>
+            </div>
+
+            <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-light">
+                Rahul &amp; Archi
+            </h2>
+            <p class="font-jakarta text-xs text-peach-silk/90 mt-1">
+                27 January 2027 • 7:00 PM IST • Vishal Palace, Mukerian, Punjab
+            </p>
+
+            <!-- Live Ticking 4-Box Royal Countdown -->
+            <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-sm mx-auto my-6">
+                <div class="p-3 rounded-2xl bg-black/40 border border-gold/60 shadow-inner">
+                    <span id="cd-days" class="block font-cinzel text-2xl sm:text-3xl font-bold text-gold-light">00</span>
+                    <span class="block font-jakarta text-[10px] uppercase tracking-widest text-sandstone mt-1">Days</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-black/40 border border-gold/60 shadow-inner">
+                    <span id="cd-hours" class="block font-cinzel text-2xl sm:text-3xl font-bold text-gold-light">00</span>
+                    <span class="block font-jakarta text-[10px] uppercase tracking-widest text-sandstone mt-1">Hours</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-black/40 border border-gold/60 shadow-inner">
+                    <span id="cd-minutes" class="block font-cinzel text-2xl sm:text-3xl font-bold text-gold-light">00</span>
+                    <span class="block font-jakarta text-[10px] uppercase tracking-widest text-sandstone mt-1">Mins</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-black/40 border border-gold/60 shadow-inner">
+                    <span id="cd-seconds" class="block font-cinzel text-2xl sm:text-3xl font-bold text-marigold-bright">00</span>
+                    <span class="block font-jakarta text-[10px] uppercase tracking-widest text-sandstone mt-1">Secs</span>
+                </div>
+            </div>
+
+            <!-- Guest Action Buttons: Save Calendar (.ics) & Share/Copy Invitation -->
+            <div class="max-w-sm mx-auto grid grid-cols-2 gap-3 mt-4">
+                <button onclick="downloadWeddingICS()" class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-gradient-to-r from-gold-bright to-gold text-[#2B0C10] font-jakarta text-xs font-bold shadow-lg hover:brightness-105 transition active:scale-95">
+                    <span>📅</span>
+                    <span>Save to Calendar</span>
+                </button>
+                <button onclick="copyInvitationSummary()" class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-crimson border border-gold/60 text-gold-light font-jakarta text-xs font-semibold shadow-lg hover:bg-crimson-bright transition active:scale-95">
+                    <span>💌</span>
+                    <span>Share Details</span>
+                </button>
+            </div>
+
+            <!-- Toast Confirmation -->
+            <div id="toastMessage" class="mt-3 h-5 flex items-center justify-center">
+                <span id="toastText" class="font-jakarta text-xs text-gold-light opacity-0 transition-opacity duration-300"></span>
+            </div>
+
+            <!-- Royal Sign-off -->
+            <div class="mt-6 pt-6 border-t border-gold/25">
+                <p class="font-cormorant italic text-lg text-sandstone-light">
+                    “Your presence and blessings will make our celebration truly unforgettable.”
+                </p>
+                <p class="font-cinzel text-[11px] tracking-[0.2em] uppercase text-gold-bright mt-2">
+                    With Warm Regards • Duggal &amp; Arora Families
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * ROYAL VIDEO INVITATION — VIDEO CONTROLLER, ILLUSTRATED POSTERS & COUNTDOWN
+         * ============================================================================
+         */
+
+        let autoPlayOnScroll = true;
+        let soundOn = true;
+
+        // ----------------------------------------------------------------------------
+        // 0. OPENING CARD — BREAK THE SEAL, THEN STEP INSIDE
+        // ----------------------------------------------------------------------------
+        function breakSeal(event) {
+            if (event) event.stopPropagation();
+            const gate = document.getElementById('inviteGate');
+            if (!gate || gate.classList.contains('is-open')) return;
+            gate.classList.add('is-open');
+            celebrateBlast();
+            setTimeout(() => enterCelebration(), 1450);
+        }
+
+        function celebrateBlast() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.createElement('div');
+            layer.className = 'celebrate-layer';
+            layer.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(layer);
+
+            const bits = ['🌸', '🌼', '🌺', '🌷', '🎉', '🎊', '✨'];
+            const origins = [
+                { x: '50%', y: '40%', count: 30 },
+                { x: '18%', y: '62%', count: 16 },
+                { x: '82%', y: '62%', count: 16 }
+            ];
+
+            origins.forEach((origin, group) => {
+                for (let i = 0; i < origin.count; i++) {
+                    const bit = document.createElement('span');
+                    bit.className = 'celebrate-bit';
+                    bit.textContent = bits[(i + group * 2) % bits.length];
+                    const angle = (Math.PI * 2 * i) / origin.count + (Math.random() - 0.5) * 0.6;
+                    const distance = 110 + Math.random() * 190;
+                    bit.style.left = origin.x;
+                    bit.style.top = origin.y;
+                    bit.style.fontSize = (18 + Math.random() * 16) + 'px';
+                    bit.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+                    bit.style.setProperty('--dy', (Math.sin(angle) * distance * 0.55 - 70) + 'px');
+                    bit.style.setProperty('--rot', (Math.random() * 420 - 210) + 'deg');
+                    bit.style.setProperty('--dur', (1.45 + Math.random() * 0.7) + 's');
+                    bit.style.animationDelay = (group * 0.06) + 's';
+                    layer.appendChild(bit);
+                }
+            });
+
+            setTimeout(() => layer.remove(), 2400);
+        }
+
+        let celebrationEntered = false;
+
+        function enterCelebration(event) {
+            if (event) event.stopPropagation();
+            if (celebrationEntered) return;
+            const gate = document.getElementById('inviteGate');
+            if (!gate || !gate.classList.contains('is-open')) return;
+            celebrationEntered = true;
+            gate.classList.add('is-dismissed');
+            document.body.classList.remove('gate-locked');
+            playFromStart(document.getElementById('video-1'), 1);
+            setTimeout(() => { if (gate) gate.style.display = 'none'; }, 700);
+        }
+
+        function syncMuteButtons() {
+            document.querySelectorAll('[id^="mute-btn-"]').forEach(btn => {
+                btn.textContent = soundOn ? '🔊 Mute' : '🔇 Unmute';
+            });
+        }
+
+        function playFromStart(videoEl, sceneIndex) {
+            if (!videoEl) return;
+            videoEl.loop = false;
+            videoEl.dataset.holding = '0';
+            videoEl.dataset.inView = '1';
+            const start = () => {
+                try { videoEl.currentTime = 0; } catch (e) {}
+                videoEl.muted = !soundOn;
+                syncMuteButtons();
+                videoEl.play().then(() => {
+                    updatePlayButtonUI(sceneIndex, true);
+                }).catch(() => {
+                    videoEl.muted = true;
+                    soundOn = false;
+                    syncMuteButtons();
+                    videoEl.play().then(() => updatePlayButtonUI(sceneIndex, true)).catch(() => {});
+                });
+            };
+            if (videoEl.readyState >= 2) start();
+            else videoEl.addEventListener('canplay', start, { once: true });
+        }
+
+        function holdLastFrame(videoEl, sceneIndex) {
+            if (!videoEl || videoEl.dataset.holding === '1') return;
+            videoEl.dataset.holding = '1';
+            const last = Math.max(0, (videoEl.duration || 0) - 0.08);
+            const finish = () => {
+                videoEl.pause();
+                updatePlayButtonUI(sceneIndex, false);
+            };
+            if (Number.isFinite(last) && videoEl.currentTime < last - 0.02) {
+                videoEl.addEventListener('seeked', finish, { once: true });
+                try { videoEl.currentTime = last; } catch (e) { finish(); }
+            } else {
+                finish();
+            }
+        }
+
+        function initInviteGate() {
+            const gate = document.getElementById('inviteGate');
+            if (!gate) return;
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' || gate.classList.contains('is-dismissed')) return;
+                if (!gate.classList.contains('is-open')) breakSeal();
+            });
+        }
+
+        // ----------------------------------------------------------------------------
+        // 1. LIVE WEDDING COUNTDOWN (TARGET: 27 JANUARY 2027, 7:00 PM IST / +05:30)
+        // ----------------------------------------------------------------------------
+        const weddingTargetTime = new Date('2027-01-27T19:00:00+05:30').getTime();
+
+        function updateWeddingCountdown() {
+            const now = Date.now();
+            const diff = weddingTargetTime - now;
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-minutes');
+            const secsEl = document.getElementById('cd-seconds');
+
+            if (diff <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minsEl.textContent = '00';
+                secsEl.textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(minutes).padStart(2, '0');
+            secsEl.textContent = String(seconds).padStart(2, '0');
+            secsEl.classList.remove('cd-tick');
+            void secsEl.offsetWidth;
+            secsEl.classList.add('cd-tick');
+        }
+
+        setInterval(updateWeddingCountdown, 1000);
+        updateWeddingCountdown();
+
+        // ----------------------------------------------------------------------------
+        // 2. VIDEO ATTACHMENT, PLAYBACK & FALLBACK ILLUSTRATED POSTERS
+        // ----------------------------------------------------------------------------
+        function toggleVideoDrawer() {
+            const drawer = document.getElementById('videoDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function attachLocalVideo(sceneIndex, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            const objectURL = URL.createObjectURL(file);
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            const fallbackCanvas = document.getElementById(`fallback-canvas-${sceneIndex}`);
+            const statusBadge = document.getElementById(`status-vid-${sceneIndex}`);
+
+            videoEl.src = objectURL;
+            videoEl.classList.remove('hidden');
+            if (fallbackCanvas) fallbackCanvas.classList.add('hidden');
+
+            if (statusBadge) {
+                statusBadge.textContent = '✓ Loaded';
+                statusBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300 text-[10px] font-bold';
+            }
+
+            videoEl.play().then(() => {
+                updatePlayButtonUI(sceneIndex, true);
+            }).catch(() => {
+                updatePlayButtonUI(sceneIndex, false);
+            });
+
+            showToast(`✓ Scene ${sceneIndex} video loaded!`);
+        }
+
+        function onVideoReady(sceneIndex) {
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            const fallbackCanvas = document.getElementById(`fallback-canvas-${sceneIndex}`);
+            videoEl.loop = false;
+            videoEl.classList.remove('hidden');
+            if (fallbackCanvas) fallbackCanvas.classList.add('hidden');
+            const section = document.getElementById(`scene-${sceneIndex}`);
+            if (!section || document.body.classList.contains('gate-locked') || !autoPlayOnScroll) return;
+            if (videoEl.dataset.inView === '1') return;
+            const rect = section.getBoundingClientRect();
+            const inView = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35;
+            if (inView) playFromStart(videoEl, sceneIndex);
+        }
+
+        function onVideoMissing(sceneIndex) {
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            const fallbackCanvas = document.getElementById(`fallback-canvas-${sceneIndex}`);
+            videoEl.classList.add('hidden');
+            if (fallbackCanvas) fallbackCanvas.classList.remove('hidden');
+        }
+
+        function togglePlayVideo(sceneIndex) {
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            if (videoEl.classList.contains('hidden') || !videoEl.currentSrc) {
+                showToast('This celebration video is still loading');
+                return;
+            }
+            if (videoEl.dataset.holding === '1' || videoEl.ended) {
+                playFromStart(videoEl, sceneIndex);
+                return;
+            }
+            if (videoEl.paused) {
+                videoEl.play();
+                updatePlayButtonUI(sceneIndex, true);
+            } else {
+                videoEl.pause();
+                updatePlayButtonUI(sceneIndex, false);
+            }
+        }
+
+        function updatePlayButtonUI(sceneIndex, isPlaying) {
+            const btn = document.getElementById(`play-btn-${sceneIndex}`);
+            if (!btn) return;
+            btn.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            const frame = videoEl && videoEl.parentElement;
+            if (frame) frame.classList.toggle('is-live', isPlaying);
+        }
+
+        function toggleMuteVideo(sceneIndex) {
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            soundOn = videoEl.muted;
+            document.querySelectorAll('video.royal-video').forEach(video => {
+                video.muted = !soundOn;
+            });
+            syncMuteButtons();
+        }
+
+        function toggleAutoPlayInView() {
+            autoPlayOnScroll = !autoPlayOnScroll;
+            const dot = document.getElementById('autoPlayDot');
+            dot.className = autoPlayOnScroll
+                ? 'w-2 h-2 rounded-full bg-emerald-400'
+                : 'w-2 h-2 rounded-full bg-stone-400';
+            showToast(autoPlayOnScroll ? 'Auto-play on scroll enabled' : 'Auto-play on scroll paused');
+        }
+
+        // IntersectionObserver to Auto-Play visible videos & highlight active nav link
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.id;
+                const video = entry.target.querySelector('video');
+
+                if (entry.isIntersecting) {
+                    // Highlight top nav pill
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        if (link.getAttribute('data-nav') === id) {
+                            link.className = 'nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-bold tracking-wide transition whitespace-nowrap bg-gold text-[#2B0C10]';
+                        } else {
+                            link.className = 'nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light';
+                        }
+                    });
+
+                    // Play once per visit. A finished film stays on its last frame
+                    // until the guest scrolls away and comes back.
+                    if (!document.body.classList.contains('gate-locked') && autoPlayOnScroll && video && !video.classList.contains('hidden')) {
+                        const idx = id.split('-')[1];
+                        if (video.dataset.inView !== '1') playFromStart(video, idx);
+                    }
+                } else if (video) {
+                    video.dataset.inView = '0';
+                    if (!video.paused) {
+                        const idx = id.split('-')[1];
+                        video.pause();
+                        updatePlayButtonUI(idx, false);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+
+        document.querySelectorAll('video.royal-video').forEach(video => {
+            video.loop = false;
+            video.addEventListener('ended', () => {
+                holdLastFrame(video, video.id.split('-')[1]);
+            });
+        });
+
+        // ----------------------------------------------------------------------------
+        // 3. ILLUSTRATED ROYAL ARCH POSTER CANVASES (ELEGANT VISUAL PLACEHOLDERS)
+        // ----------------------------------------------------------------------------
+        function drawFallbackPosters() {
+            const themes = [
+                {
+                    id: 'fallback-canvas-1',
+                    bgTop: '#E8C3A4',
+                    bgBottom: '#7A1824',
+                    accent: '#F5D894',
+                    title: 'Rahul & Archi',
+                    subtitle: 'Wedding Invitation',
+                    icon: '🏛️'
+                },
+                {
+                    id: 'fallback-canvas-2',
+                    bgTop: '#FACC15',
+                    bgBottom: '#C26D05',
+                    accent: '#FFFBEB',
+                    title: 'Haldi Ceremony',
+                    subtitle: '26 Jan 2027 • 11:00 AM',
+                    icon: '🌼'
+                },
+                {
+                    id: 'fallback-canvas-3',
+                    bgTop: '#480E16',
+                    bgBottom: '#140306',
+                    accent: '#E5BE6F',
+                    title: 'DJ Night Lights',
+                    subtitle: '26 Jan 2027 • 7:00 PM',
+                    icon: '✨'
+                },
+                {
+                    id: 'fallback-canvas-4',
+                    bgTop: '#9E1B1B',
+                    bgBottom: '#3B080E',
+                    accent: '#F5D894',
+                    title: 'The Grand Wedding',
+                    subtitle: '27 Jan 2027 • Vishal Palace',
+                    icon: '🪔'
+                }
+            ];
+
+            themes.forEach(t => {
+                const canvas = document.getElementById(t.id);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                canvas.width = 360;
+                canvas.height = 640;
+
+                const grad = ctx.createLinearGradient(0, 0, 0, 640);
+                grad.addColorStop(0, t.bgTop);
+                grad.addColorStop(1, t.bgBottom);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 360, 640);
+
+                // Inner Mughal Arch Line
+                ctx.strokeStyle = t.accent;
+                ctx.lineWidth = 2;
+                ctx.globalAlpha = 0.55;
+                ctx.beginPath();
+                ctx.arc(180, 190, 140, Math.PI, 0, false);
+                ctx.lineTo(320, 520);
+                ctx.lineTo(40, 520);
+                ctx.closePath();
+                ctx.stroke();
+
+                // Decorative Bokeh Circles
+                ctx.globalAlpha = 0.18;
+                for (let i = 0; i < 16; i++) {
+                    ctx.beginPath();
+                    ctx.arc((i * 47) % 340 + 10, (i * 73) % 520 + 40, (i % 4 + 1) * 5, 0, Math.PI * 2);
+                    ctx.fillStyle = t.accent;
+                    ctx.fill();
+                }
+
+                // Center Emblem & Prompt
+                ctx.globalAlpha = 1;
+                ctx.font = '44px serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(t.icon, 180, 245);
+
+                ctx.fillStyle = t.accent;
+                ctx.font = 'bold 24px Georgia, serif';
+                ctx.fillText(t.title, 180, 300);
+
+                ctx.font = '14px sans-serif';
+                ctx.fillStyle = '#FFF9F0';
+                ctx.fillText(t.subtitle, 180, 330);
+
+                ctx.font = '12px sans-serif';
+                ctx.globalAlpha = 0.85;
+                ctx.fillText('The celebration film plays in this frame', 180, 375);
+            });
+        }
+
+        // ----------------------------------------------------------------------------
+        // 4. FLOATING AMBIENT ROSE & MARIGOLD PETALS
+        // ----------------------------------------------------------------------------
+        function initAmbientPetals() {
+            const canvas = document.getElementById('ambientPetalCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const colors = ['#E88D14', '#F4C3A8', '#9E1B1B', '#E5BE6F'];
+            const petals = Array.from({ length: 22 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 3.5 + Math.random() * 4,
+                vy: 0.5 + Math.random() * 0.9,
+                vx: (Math.random() - 0.5) * 0.6,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.04,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                petals.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.angle += p.spin;
+                    if (p.y > height + 12) {
+                        p.y = -12;
+                        p.x = Math.random() * width;
+                    }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.globalAlpha = 0.55;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        // ----------------------------------------------------------------------------
+        // 5. CALENDAR (.ICS) & SHARE SUMMARY HELPERS
+        // ----------------------------------------------------------------------------
+        function showToast(msg) {
+            const el = document.getElementById('toastText');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 3200);
+        }
+
+        function copyInvitationSummary() {
+            const text = [
+                "✨ Wedding Invitation: Rahul Duggal & Archi Arora ✨",
+                "🌼 Haldi Celebration: 26 Jan 2027, 11:00 AM onwards — Dolphin Hotel, Mukerian, Punjab",
+                "🎶 DJ Night Celebration: 26 Jan 2027, 7:00 PM onwards — Dolphin Hotel, Mukerian, Punjab",
+                "💒 Wedding Day & Baraat: 27 Jan 2027, 7:00 PM onwards — Vishal Palace, Mukerian, Punjab"
+            ].join("\n");
+
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('✓ Full wedding schedule copied to clipboard!');
+            } catch (e) {
+                showToast('Vishal Palace, Mukerian, Punjab');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function downloadWeddingICS() {
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Rahul & Archi Wedding//EN',
+                'BEGIN:VEVENT',
+                'SUMMARY:Haldi & DJ Night - Rahul Duggal & Archi Arora',
+                'DTSTART:20270126T110000',
+                'DTEND:20270126T230000',
+                'LOCATION:Dolphin Hotel, Mukerian, Punjab',
+                'DESCRIPTION:Haldi Celebration (11:00 AM onwards) & DJ Night Celebration (7:00 PM onwards).',
+                'END:VEVENT',
+                'BEGIN:VEVENT',
+                'SUMMARY:Wedding & Baraat - Rahul Duggal & Archi Arora',
+                'DTSTART:20270127T190000',
+                'DTEND:20270128T010000',
+                'LOCATION:Vishal Palace, Mukerian, Punjab',
+                'DESCRIPTION:Wedding Celebration of Rahul Duggal & Archi Arora. Baraat Arrival at 7:00 PM onwards.',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rahul_Archi_Wedding_2027.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✓ Wedding calendar (.ics) downloaded!');
+        }
+
+        window.onload = function () {
+            drawFallbackPosters();
+            initAmbientPetals();
+            initInviteGate();
+            updateWeddingCountdown();
+        };
+    </script>
+</body>
+</html>
