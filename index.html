@@ -84,6 +84,8 @@
         .mughal-video-arch {
             border-radius: 50% 50% 22px 22px / 210px 210px 22px 22px;
             border: 3px solid #C8963E;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
             box-shadow:
                 0 20px 45px rgba(69, 10, 18, 0.28),
                 0 0 0 6px rgba(243, 229, 216, 0.7),
@@ -93,10 +95,24 @@
         .mughal-video-arch-dark {
             border-radius: 50% 50% 22px 22px / 210px 210px 22px 22px;
             border: 3px solid #E5BE6F;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
             box-shadow:
                 0 22px 50px rgba(0, 0, 0, 0.65),
                 0 0 0 6px rgba(69, 10, 18, 0.85),
                 0 0 0 7px rgba(229, 190, 111, 0.5);
+        }
+
+        /* Phones will not load or paint a video that is display:none.
+           Keep the film in the layout and only fade it in once a frame exists. */
+        video.royal-video {
+            opacity: 0;
+            background: #1a0a0c;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        video.royal-video.is-ready {
+            opacity: 1;
         }
 
         /* Golden Foil Shimmer */
@@ -751,12 +767,10 @@
                         <canvas id="fallback-canvas-1" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <!-- Video 1 Element -->
-                        <video id="video-1" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)">
-                            <source src="gemini_generated_video_a34881cc.mp4" type="video/mp4">
-                        </video>
+                        <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-gold/40">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
                                 <button onclick="togglePlayVideo(1)" id="play-btn-1" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
                                     ▶ Play
                                 </button>
@@ -800,12 +814,10 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#422306] aspect-[9/16]">
                         <canvas id="fallback-canvas-2" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-2" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)">
-                            <source src="gemini_generated_video_73db2b98.mp4" type="video/mp4">
-                        </video>
+                        <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-marigold-bright/50">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-marigold-bright/50">
                                 <button onclick="togglePlayVideo(2)" id="play-btn-2" class="px-3 py-1 rounded-full bg-marigold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:brightness-105 transition active:scale-95">
                                     ▶ Play
                                 </button>
@@ -851,12 +863,10 @@
                     <div class="relative mughal-video-arch-dark overflow-hidden bg-[#170407] aspect-[9/16]">
                         <canvas id="fallback-canvas-3" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-3" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)">
-                            <source src="gemini_generated_video_70ed4a40.mp4" type="video/mp4">
-                        </video>
+                        <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/45 backdrop-blur-sm border border-gold-bright/40">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold-bright/40">
                                 <button onclick="togglePlayVideo(3)" id="play-btn-3" class="px-3 py-1 rounded-full bg-gold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
                                     ▶ Play
                                 </button>
@@ -904,12 +914,10 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#330D12] aspect-[9/16]">
                         <canvas id="fallback-canvas-4" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-4" class="royal-video relative z-10 w-full h-full object-cover hidden" playsinline muted preload="auto" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)">
-                            <source src="gemini_generated_video_544209e4.mp4" type="video/mp4">
-                        </video>
+                        <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="metadata" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
 
                         <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-gold/40">
+                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
                                 <button onclick="togglePlayVideo(4)" id="play-btn-4" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
                                     ▶ Play
                                 </button>
@@ -1040,6 +1048,11 @@
             if (!gate || gate.classList.contains('is-open')) return;
             gate.classList.add('is-open');
             celebrateBlast();
+            const first = document.getElementById('video-1');
+            if (first) {
+                first.preload = 'auto';
+                playFromStart(first, 1);
+            }
             setTimeout(() => enterCelebration(), 1450);
         }
 
@@ -1089,7 +1102,8 @@
             celebrationEntered = true;
             gate.classList.add('is-dismissed');
             document.body.classList.remove('gate-locked');
-            playFromStart(document.getElementById('video-1'), 1);
+            const first = document.getElementById('video-1');
+            if (first && first.paused && first.dataset.inView !== '1') playFromStart(first, 1);
             setTimeout(() => { if (gate) gate.style.display = 'none'; }, 700);
         }
 
@@ -1104,22 +1118,32 @@
             videoEl.loop = false;
             videoEl.dataset.holding = '0';
             videoEl.dataset.inView = '1';
+            videoEl.preload = 'auto';
             userScrolled = false;
             const start = () => {
                 try { videoEl.currentTime = 0; } catch (e) {}
                 videoEl.muted = !soundOn;
                 syncMuteButtons();
-                videoEl.play().then(() => {
+                const playing = videoEl.play();
+                if (!playing || !playing.then) return;
+                playing.then(() => {
+                    revealVideo(sceneIndex);
                     updatePlayButtonUI(sceneIndex, true);
                 }).catch(() => {
                     videoEl.muted = true;
                     soundOn = false;
                     syncMuteButtons();
-                    videoEl.play().then(() => updatePlayButtonUI(sceneIndex, true)).catch(() => {});
+                    videoEl.play().then(() => {
+                        revealVideo(sceneIndex);
+                        updatePlayButtonUI(sceneIndex, true);
+                    }).catch(() => {});
                 });
             };
             if (videoEl.readyState >= 2) start();
-            else videoEl.addEventListener('canplay', start, { once: true });
+            else {
+                videoEl.addEventListener('canplay', start, { once: true });
+                if (videoEl.networkState === HTMLMediaElement.NETWORK_EMPTY) videoEl.load();
+            }
         }
 
         function holdLastFrame(videoEl, sceneIndex) {
@@ -1252,12 +1276,18 @@
             showToast(`✓ Scene ${sceneIndex} video loaded!`);
         }
 
-        function onVideoReady(sceneIndex) {
+        function revealVideo(sceneIndex) {
             const videoEl = document.getElementById(`video-${sceneIndex}`);
             const fallbackCanvas = document.getElementById(`fallback-canvas-${sceneIndex}`);
-            videoEl.loop = false;
-            videoEl.classList.remove('hidden');
+            if (!videoEl) return;
+            videoEl.classList.add('is-ready');
             if (fallbackCanvas) fallbackCanvas.classList.add('hidden');
+        }
+
+        function onVideoReady(sceneIndex) {
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            videoEl.loop = false;
+            revealVideo(sceneIndex);
             const section = document.getElementById(`scene-${sceneIndex}`);
             if (!section || document.body.classList.contains('gate-locked') || !autoPlayOnScroll) return;
             if (videoEl.dataset.inView === '1') return;
@@ -1269,16 +1299,24 @@
         function onVideoMissing(sceneIndex) {
             const videoEl = document.getElementById(`video-${sceneIndex}`);
             const fallbackCanvas = document.getElementById(`fallback-canvas-${sceneIndex}`);
-            videoEl.classList.add('hidden');
+            const tries = Number(videoEl.dataset.tries || 0);
+            if (tries < 2) {
+                videoEl.dataset.tries = String(tries + 1);
+                videoEl.load();
+                return;
+            }
+            videoEl.classList.remove('is-ready');
             if (fallbackCanvas) fallbackCanvas.classList.remove('hidden');
         }
 
         function togglePlayVideo(sceneIndex) {
             const videoEl = document.getElementById(`video-${sceneIndex}`);
-            if (videoEl.classList.contains('hidden') || !videoEl.currentSrc) {
+            if (!videoEl.getAttribute('src') && !videoEl.currentSrc) {
                 showToast('This celebration video is still loading');
                 return;
             }
+            videoEl.preload = 'auto';
+            revealVideo(sceneIndex);
             if (videoEl.dataset.holding === '1' || videoEl.ended) {
                 playFromStart(videoEl, sceneIndex);
                 return;
@@ -1337,7 +1375,7 @@
 
                     // Play once per visit. A finished film stays on its last frame
                     // until the guest scrolls away and comes back.
-                    if (!document.body.classList.contains('gate-locked') && autoPlayOnScroll && video && !video.classList.contains('hidden')) {
+                    if (!document.body.classList.contains('gate-locked') && autoPlayOnScroll && video && (video.getAttribute('src') || video.currentSrc)) {
                         const idx = id.split('-')[1];
                         if (video.dataset.inView !== '1') playFromStart(video, idx);
                     }
@@ -1360,8 +1398,15 @@
 
         document.querySelectorAll('video.royal-video').forEach(video => {
             video.loop = false;
+            video.setAttribute('playsinline', '');
+            video.setAttribute('webkit-playsinline', '');
+            const sceneIndex = video.id.split('-')[1];
+            const show = () => revealVideo(sceneIndex);
+            video.addEventListener('loadeddata', show);
+            video.addEventListener('canplay', show);
+            video.addEventListener('playing', show);
             video.addEventListener('ended', () => {
-                holdLastFrame(video, video.id.split('-')[1]);
+                holdLastFrame(video, sceneIndex);
             });
         });
 
