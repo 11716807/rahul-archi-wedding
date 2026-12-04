@@ -1027,6 +1027,9 @@
 
         let autoPlayOnScroll = true;
         let soundOn = true;
+        let userScrolled = false;
+        let ignoreScroll = false;
+        const sceneOrder = ['scene-1', 'scene-2', 'scene-3', 'scene-4', 'countdown-section'];
 
         // ----------------------------------------------------------------------------
         // 0. OPENING CARD — BREAK THE SEAL, THEN STEP INSIDE
@@ -1101,6 +1104,7 @@
             videoEl.loop = false;
             videoEl.dataset.holding = '0';
             videoEl.dataset.inView = '1';
+            userScrolled = false;
             const start = () => {
                 try { videoEl.currentTime = 0; } catch (e) {}
                 videoEl.muted = !soundOn;
@@ -1125,6 +1129,7 @@
             const finish = () => {
                 videoEl.pause();
                 updatePlayButtonUI(sceneIndex, false);
+                setTimeout(() => advanceAfterVideo(sceneIndex), 700);
             };
             if (Number.isFinite(last) && videoEl.currentTime < last - 0.02) {
                 videoEl.addEventListener('seeked', finish, { once: true });
@@ -1132,6 +1137,36 @@
             } else {
                 finish();
             }
+        }
+
+        function advanceAfterVideo(sceneIndex) {
+            if (userScrolled) return;
+            const videoEl = document.getElementById(`video-${sceneIndex}`);
+            if (videoEl && videoEl.dataset.inView !== '1') return;
+            const nextId = sceneOrder[sceneOrder.indexOf(`scene-${sceneIndex}`) + 1];
+            const next = nextId && document.getElementById(nextId);
+            if (!next) return;
+            const focus = next.querySelector('video.royal-video') || next;
+            const header = document.querySelector('header');
+            const offset = (header ? header.offsetHeight : 0) + 10;
+            const top = Math.max(0, focus.getBoundingClientRect().top + window.scrollY - offset);
+            ignoreScroll = true;
+            window.scrollTo({ top, behavior: 'smooth' });
+            let still = 0;
+            let last = -1;
+            const watch = setInterval(() => {
+                if (Math.abs(window.scrollY - last) < 1) still += 1;
+                else still = 0;
+                last = window.scrollY;
+                if (still < 4) return;
+                clearInterval(watch);
+                ignoreScroll = false;
+                if (userScrolled) return;
+                const nextVideo = next.querySelector('video.royal-video');
+                if (nextVideo && nextVideo.dataset.inView !== '1') {
+                    playFromStart(nextVideo, nextVideo.id.split('-')[1]);
+                }
+            }, 120);
         }
 
         function initInviteGate() {
@@ -1315,9 +1350,13 @@
                     }
                 }
             });
-        }, { threshold: 0.5 });
+        }, { threshold: 0.3 });
 
         document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+
+        window.addEventListener('scroll', () => {
+            if (!ignoreScroll) userScrolled = true;
+        }, { passive: true });
 
         document.querySelectorAll('video.royal-video').forEach(video => {
             video.loop = false;
