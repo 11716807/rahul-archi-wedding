@@ -7,6 +7,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+    <link rel="preload" as="video" href="gemini_generated_video_a34881cc.mp4" type="video/mp4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
@@ -803,7 +804,7 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#1B3A24] aspect-[9/16]" style="border-color:#3D7A4A;">
                         <canvas id="fallback-canvas-mehendi" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-mehendi" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_3ced09a2.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady('mehendi')" onerror="onVideoMissing('mehendi')"></video>
+                        <video id="video-mehendi" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_3ced09a2.mp4" playsinline webkit-playsinline muted preload="none" onloadeddata="onVideoReady('mehendi')" onerror="onVideoMissing('mehendi')"></video>
                     </div>
                 </div>
 
@@ -851,7 +852,7 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#422306] aspect-[9/16]">
                         <canvas id="fallback-canvas-2" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
+                        <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="none" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
                     </div>
                 </div>
 
@@ -889,7 +890,7 @@
                     <div class="relative mughal-video-arch-dark overflow-hidden bg-[#170407] aspect-[9/16]">
                         <canvas id="fallback-canvas-3" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
+                        <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="none" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
                     </div>
                 </div>
 
@@ -929,7 +930,7 @@
                     <div class="relative mughal-video-arch overflow-hidden bg-[#330D12] aspect-[9/16]">
                         <canvas id="fallback-canvas-4" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
-                        <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
+                        <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="none" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
                     </div>
                 </div>
 
@@ -1076,11 +1077,16 @@
             const videos = Array.from(document.querySelectorAll('video.royal-video'));
             const first = document.getElementById('video-1');
             videos.forEach(video => {
-                armVideo(video);
                 video.dataset.holding = '0';
-                const src = video.getAttribute('src');
-                if (src) fetch(src).catch(() => {});
-                if (video !== first) video.volume = 0;
+            });
+            if (first) {
+                armVideo(first);
+                first.play().catch(() => {});
+            }
+            videos.forEach(video => {
+                if (video === first) return;
+                armVideo(video);
+                video.volume = 0;
                 video.play().catch(() => {});
             });
             if (first) {
