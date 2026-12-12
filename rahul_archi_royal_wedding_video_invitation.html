@@ -687,6 +687,9 @@
                 <a href="#scene-1" data-nav="scene-1" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-semibold tracking-wide transition whitespace-nowrap bg-gold text-[#2B0C10]">
                     Invitation
                 </a>
+                <a href="#scene-mehendi" data-nav="scene-mehendi" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
+                    Mehendi
+                </a>
                 <a href="#scene-2" data-nav="scene-2" class="nav-link px-2.5 py-1.5 rounded-full font-jakarta text-[11px] sm:text-xs font-medium tracking-wide transition whitespace-nowrap text-sandstone-light hover:text-gold-light">
                     Haldi
                 </a>
@@ -765,17 +768,6 @@
 
                         <!-- Video 1 Element -->
                         <video id="video-1" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_a34881cc.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(1)" onerror="onVideoMissing(1)"></video>
-
-                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
-                                <button onclick="togglePlayVideo(1)" id="play-btn-1" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
-                                    ▶ Play
-                                </button>
-                                <button onclick="toggleMuteVideo(1)" id="mute-btn-1" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
-                                    🔊 Mute
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -783,6 +775,54 @@
                     <span class="diya-glow text-lg">🪔</span>
                     <span class="h-px w-16 bg-gradient-to-r from-gold/0 via-gold to-gold/0"></span>
                     <span class="diya-glow text-lg" style="animation-delay: 0.5s;">🪔</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- SCENE: MEHENDI CEREMONY                                             -->
+        <!-- =================================================================== -->
+        <section id="scene-mehendi" class="scene-block relative py-10 px-3 bg-gradient-to-b from-[#F4F8EF] via-[#C9DDB4]/55 to-[#A8C48A] border-b-4 border-[#3D7A4A]/60 overflow-hidden">
+
+            <!-- Hanging Henna Leaf Garlands -->
+            <div class="absolute top-0 inset-x-0 pointer-events-none">
+                <div class="h-2.5 bg-gradient-to-r from-[#1E4D32] via-[#5C8A4A] to-[#1E4D32]"></div>
+                <svg viewBox="0 0 520 55" class="w-full h-auto">
+                    <path d="M0,0 Q65,45 130,0 Q195,45 260,0 Q325,45 390,0 Q455,45 520,0" fill="none" stroke="#3D7A4A" stroke-width="4" stroke-dasharray="8 4"/>
+                    <circle cx="65" cy="24" r="6" fill="#5C8A4A"/><circle cx="65" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="195" cy="24" r="6" fill="#5C8A4A"/><circle cx="195" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="325" cy="24" r="6" fill="#5C8A4A"/><circle cx="325" cy="34" r="4" fill="#7A1824"/>
+                    <circle cx="455" cy="24" r="6" fill="#5C8A4A"/><circle cx="455" cy="34" r="4" fill="#7A1824"/>
+                </svg>
+            </div>
+
+            <div class="text-center mt-8 relative z-10">
+                <!-- VIDEO: MEHENDI CEREMONY -->
+                <div class="relative w-full mx-auto my-5">
+                    <div class="relative mughal-video-arch overflow-hidden bg-[#1B3A24] aspect-[9/16]" style="border-color:#3D7A4A;">
+                        <canvas id="fallback-canvas-mehendi" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
+
+                        <video id="video-mehendi" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_3ced09a2.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady('mehendi')" onerror="onVideoMissing('mehendi')"></video>
+                    </div>
+                </div>
+
+                <!-- Mehendi Event Card -->
+                <div class="max-w-sm mx-auto p-5 rounded-2xl bg-sandstone-ivory/95 backdrop-blur-md border-2 border-[#3D7A4A]/60 shadow-lg">
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E4D32]">Mehendi Ceremony</p>
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-[#3D7A4A] mt-3">Date &amp; Time</p>
+                    <p class="font-cormorant text-2xl font-bold text-crimson mt-0.5">Monday, 25 January 2027</p>
+                    <p class="font-jakarta text-sm font-semibold text-[#1E4D32]">5:00 PM Onwards</p>
+
+                    <div class="h-[1px] w-24 mx-auto my-3 bg-gradient-to-r from-transparent via-[#3D7A4A] to-transparent"></div>
+
+                    <p class="font-jakarta text-[11px] font-bold uppercase tracking-[0.18em] text-[#3D7A4A]">Venue</p>
+                    <p class="font-cormorant text-xl font-bold text-[#451614] mt-0.5">Dolphin Hotel</p>
+                    <p class="font-jakarta text-xs text-[#6A2E22] mt-0.5">Mukerian, Punjab</p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dolphin+Hotel+Mukerian+Punjab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-full bg-[#3D7A4A]/15 hover:bg-[#3D7A4A]/25 border border-[#1E4D32]/40 text-[#1E4D32] font-jakarta text-xs font-semibold transition">
+                        <span>📍</span> View on Google Maps
+                    </a>
                 </div>
             </div>
         </section>
@@ -812,17 +852,6 @@
                         <canvas id="fallback-canvas-2" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <video id="video-2" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_73db2b98.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(2)" onerror="onVideoMissing(2)"></video>
-
-                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-marigold-bright/50">
-                                <button onclick="togglePlayVideo(2)" id="play-btn-2" class="px-3 py-1 rounded-full bg-marigold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:brightness-105 transition active:scale-95">
-                                    ▶ Play
-                                </button>
-                                <button onclick="toggleMuteVideo(2)" id="mute-btn-2" class="px-2.5 py-1 rounded-full bg-black/50 border border-marigold-bright/50 text-marigold-bright font-jakarta text-[11px] hover:bg-marigold-deep transition active:scale-95">
-                                    🔊 Mute
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -861,17 +890,6 @@
                         <canvas id="fallback-canvas-3" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <video id="video-3" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_70ed4a40.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(3)" onerror="onVideoMissing(3)"></video>
-
-                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold-bright/40">
-                                <button onclick="togglePlayVideo(3)" id="play-btn-3" class="px-3 py-1 rounded-full bg-gold-bright text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
-                                    ▶ Play
-                                </button>
-                                <button onclick="toggleMuteVideo(3)" id="mute-btn-3" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold-bright/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
-                                    🔊 Mute
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -912,17 +930,6 @@
                         <canvas id="fallback-canvas-4" class="fallback-poster absolute inset-0 w-full h-full object-cover"></canvas>
 
                         <video id="video-4" class="royal-video absolute inset-0 z-10 w-full h-full object-cover" src="gemini_generated_video_544209e4.mp4" playsinline webkit-playsinline muted preload="auto" onloadeddata="onVideoReady(4)" onerror="onVideoMissing(4)"></video>
-
-                        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center pointer-events-none">
-                            <div class="pointer-events-auto flex items-center gap-2 px-1.5 py-1 rounded-full bg-black/70 border border-gold/40">
-                                <button onclick="togglePlayVideo(4)" id="play-btn-4" class="px-3 py-1 rounded-full bg-gold text-[#2B0C10] font-jakarta text-[11px] font-bold shadow hover:bg-gold-light transition active:scale-95">
-                                    ▶ Play
-                                </button>
-                                <button onclick="toggleMuteVideo(4)" id="mute-btn-4" class="px-2.5 py-1 rounded-full bg-black/50 border border-gold/40 text-gold-light font-jakarta text-[11px] hover:bg-crimson transition active:scale-95">
-                                    🔊 Mute
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -1034,7 +1041,7 @@
         let soundOn = true;
         let userScrolled = false;
         let ignoreScroll = false;
-        const sceneOrder = ['scene-1', 'scene-2', 'scene-3', 'scene-4', 'countdown-section'];
+        const sceneOrder = ['scene-1', 'scene-mehendi', 'scene-2', 'scene-3', 'scene-4', 'countdown-section'];
 
         // ----------------------------------------------------------------------------
         // 0. OPENING CARD — BREAK THE SEAL, THEN STEP INSIDE
@@ -1500,6 +1507,15 @@
                     icon: '🏛️'
                 },
                 {
+                    id: 'fallback-canvas-mehendi',
+                    bgTop: '#C5D9B0',
+                    bgBottom: '#1E4D32',
+                    accent: '#F4F8EF',
+                    title: 'Mehendi Ceremony',
+                    subtitle: '25 Jan 2027 • 5:00 PM',
+                    icon: '🌿'
+                },
+                {
                     id: 'fallback-canvas-2',
                     bgTop: '#FACC15',
                     bgBottom: '#C26D05',
@@ -1650,6 +1666,7 @@
         function copyInvitationSummary() {
             const text = [
                 "✨ Wedding Invitation: Rahul Duggal & Archi Arora ✨",
+                "🌿 Mehendi Ceremony: 25 Jan 2027, 5:00 PM onwards — Dolphin Hotel, Mukerian, Punjab",
                 "🌼 Haldi Celebration: 26 Jan 2027, 11:00 AM onwards — Dolphin Hotel, Mukerian, Punjab",
                 "🎶 DJ Night Celebration: 26 Jan 2027, 7:00 PM onwards — Dolphin Hotel, Mukerian, Punjab",
                 "💒 Wedding Day & Baraat: 27 Jan 2027, 7:00 PM onwards — Vishal Palace, Mukerian, Punjab"
@@ -1673,6 +1690,13 @@
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
                 'PRODID:-//Rahul & Archi Wedding//EN',
+                'BEGIN:VEVENT',
+                'SUMMARY:Mehendi Ceremony - Rahul Duggal & Archi Arora',
+                'DTSTART:20270125T170000',
+                'DTEND:20270125T210000',
+                'LOCATION:Dolphin Hotel, Mukerian, Punjab',
+                'DESCRIPTION:Mehendi Ceremony (5:00 PM onwards).',
+                'END:VEVENT',
                 'BEGIN:VEVENT',
                 'SUMMARY:Haldi & DJ Night - Rahul Duggal & Archi Arora',
                 'DTSTART:20270126T110000',
